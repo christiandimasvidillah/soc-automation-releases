@@ -17,19 +17,19 @@ Official stable installer and incremental-update distribution for the **SOC Auto
 
 - **Latest Release (v5.33.3):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest
 - **Tag v5.33.3:** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v5.33.3
-- **Next-Gen Pre-release (v0.0.1 · Epoch 2 · Gemini · Antigravity Edition):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v0.0.1
+- **Next-Gen Pre-release (v0.2.0 · Epoch 2 · Gemini · Antigravity Edition):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v0.2.0
 - **Documentation:** https://christiandimasvidillah.github.io/soc-automation-docs/
 
-## Next-Gen Preview: v0.0.1 · Gemini · Antigravity Edition (Pre-release · Epoch 2)
+## Next-Gen Preview: v0.2.0 · Gemini · Antigravity Edition (Pre-release · Epoch 2)
 
 > **Note:** `v5.33.3` remains the recommended **Latest** stable production release until `v1.0.0` General Availability. `v0.0.1`–`v0.9.x` are published as verified **Pre-releases** on the `epoch: 2` line.
 
-- **Unified SemVer (`0.0.1`) & Cross-Epoch Transition (`epoch: 2`)**: Unifies Runtime, Manager/TUI, `socctl.py`, and Documentation Viewer under one version string (`SOC Automation v0.0.1 · Gemini · Antigravity Edition`), with seamless atomic upgrades and rollbacks from `5.33.x` (`epoch: 1`).
-- **Modular `soc_automation/` Package**: Single-source-of-truth 12-domain package hierarchy (`core`, `privacy`, `siem`, `ai`, `jira`, `playbooks`, `reconcile`, `runtime`, `lifecycle`, `cli`, `tui`, `web`) with `0` duplicate files between `manager/` and `release/`.
-- **Verified Pre-release Checksums (`v0.0.1`)**:
-  - `40f60684fb2b23aa620ba18f95cc8ab9a3d709bc5f6fe031c4842f47ce0aa3cd  SOC-Automation-v0.0.1-FULL-INSTALL.zip`
-  - `4a9c78e848106e5a1ad1f1de7ebaadd97f79cc95d703abe42026e8a6e45f39da  soc-automation-patch-v0.0.1.zip`
-  - `a5a0d804d43f6a415008c94d9f32561045099e92dc4b70fb5dc6f972113d3809  soc-automation-manager-tui-v0.0.1.zip`
+- **3-Zone Zero-Standing-Raw Security Vault (`v0.2.0`)**: Ephemeral `Zone A` (`shared/staging/raw_siem/`, `0700`/`0600` `O_EXCL|O_NOFOLLOW`) leases wiped at `0` seconds inside `try/finally` + startup & `300s` periodic orphan sweeps; isolated `Zone A-Q` (`shared/staging/quarantine/`, `0700`/`0600`, strict `24h` TTL) exclusively for *Fail-Closed Privacy Gate* blocks; `Zone B` (`sanitized/` + `safe_intake_signals`); `Zone C` (`events/*.jsonl`); permanent removal of plaintext `hash_audit_*.csv`.
+- **Unified SemVer (`0.2.0`) & Cross-Epoch Transition (`epoch: 2`)**: Single semantic version across Runtime, Manager/TUI, `socctl.py`, and Documentation Viewer, with seamless atomic upgrades and rollbacks from `5.33.x`.
+- **Verified Pre-release Checksums (`v0.2.0`)**:
+  - `209a7e89ec074bcaed4a0f6eaa9be3ff43aa809f6c355e4e3d0c42174939d87f  SOC-Automation-v0.2.0-FULL-INSTALL.zip`
+  - `57d108d0bccde5cba1294a829509d5e6d702e52a8a88845368d906852d692a87  soc-automation-patch-v0.2.0.zip`
+  - `48b1b93c2f130748fa072a4aa5dccd87ef9932d6c6e50ac2c37d7162f7b5bf73  soc-automation-manager-tui-v0.2.0.zip`
 
 ## v5.33.3 | TUI v1.32.3 Highlights (*Gemini · Antigravity Patch*)
 
