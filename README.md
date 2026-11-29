@@ -22,15 +22,15 @@ Official stable installer and incremental-update distribution for the **SOC Auto
 
 ## Next-Gen Preview: v0.4.0 · Gemini · Antigravity Edition (Pre-release · Epoch 2)
 
-> **Note:**  remains the recommended **Latest** stable production release until  General Availability. – are published as verified **Pre-releases** on the  line.
+> **Note:** `v5.33.3` remains the recommended **Latest** stable production release until `v1.0.0` General Availability. `v0.0.1`–`v0.9.x` are published as verified **Pre-releases** on the `epoch: 2` line.
 
-- **Local Runtime Docs Viewer Retired ()**: Removed , , port , and  (with automatic  migration); documentation access in TUI (/) and  directs cleanly to official GitHub Pages ().
-- **Brand Scrub & Public Hygiene Gate ()**: Eliminated legacy vendor typography remnants and hardcoded organization domain/project/SIEM fallbacks (, , and  strictly required fail-closed from ), standardized all test fixtures on RFC 2606 synthetic domains (), switched default  session to  (with automatic legacy  cleanup), and modularized cloud collaboration policy into  (*Google Workspace Drive* & *SharePoint/OneDrive*).
-- **3-Zone Zero-Standing-Raw Security Vault () & Unified SemVer (, )**: -second  staging leases,  TTL quarantine exclusively on Privacy Gate blocks, / sanitized telemetry, and cross-epoch  ↔  compatibility.
-- **Verified Pre-release Checksums ()**:
-  - 
-  - 
-  - 
+- **Local Runtime Docs Viewer Retired (`v0.4.0`)**: Removed `soc_docs_server.py`, `docs_static/`, port `8766`, and `documentation_viewer` (with automatic `feature_flags.json` migration); documentation access in TUI (`[7]`/`[H]`) and `socctl.py docs` directs cleanly to official GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/`).
+- **Brand Scrub & Public Hygiene Gate (`v0.4.0`)**: Eliminated legacy vendor typography remnants and hardcoded organization domain/project/SIEM fallbacks (`JIRA_DOMAIN`, `JIRA_PROJECT_KEY`, and `SIEM_API_BASE_URL` strictly required fail-closed from `shared/.env`), standardized all test fixtures on RFC 2606 synthetic domains (`corp.example.invalid`), switched default `tmux` session to `soc-antigravity` (with automatic legacy `soc-bot` cleanup), and modularized cloud collaboration policy into `cloud_collab_allowlist` (*Google Workspace Drive* & *SharePoint/OneDrive*).
+- **3-Zone Zero-Standing-Raw Security Vault (`v0.2.0+`) & Unified SemVer (`0.4.0`, `epoch: 2`)**: `0`-second `Zone A` staging leases, `24h` TTL quarantine exclusively on Privacy Gate blocks, `Zone B`/`Zone C` sanitized telemetry, and cross-epoch `5.33.x` ↔ `0.x.y` compatibility.
+- **Verified Pre-release Checksums (`v0.4.0`)**:
+  - `89159aeca63717bf53b67c9bacd4eb74321141d940c00b1cd8c430ec3d43d215  SOC-Automation-v0.4.0-FULL-INSTALL.zip`
+  - `65b491d451de1238d2ef2cc2d6d0e3e3a16db587f34cddbb945ca1959ab2a833  soc-automation-patch-v0.4.0.zip`
+  - `64d34a1541bc55ecec9e11630e3f6de6174b04f082387c7410efd9dfb1c79a8c  soc-automation-manager-tui-v0.4.0.zip`
 
 ## v5.33.3 | TUI v1.32.3 Highlights (*Gemini · Antigravity Patch*)
 
