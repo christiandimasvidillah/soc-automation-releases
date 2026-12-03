@@ -17,20 +17,21 @@ Official stable installer and incremental-update distribution for the **SOC Auto
 
 - **Latest Release (v5.33.3):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest
 - **Tag v5.33.3:** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v5.33.3
-- **Next-Gen Pre-release (v0.4.0 · Epoch 2 · Gemini · Antigravity Edition):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v0.4.0
+- **Next-Gen Pre-release (v0.6.0 · Epoch 2 · Gemini · Antigravity Edition):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v0.6.0
 - **Documentation:** https://christiandimasvidillah.github.io/soc-automation-docs/
 
-## Next-Gen Preview: v0.4.0 · Gemini · Antigravity Edition (Pre-release · Epoch 2)
+## Next-Gen Preview: v0.6.0 · Gemini · Antigravity Edition (Pre-release · Epoch 2)
 
 > **Note:** `v5.33.3` remains the recommended **Latest** stable production release until `v1.0.0` General Availability. `v0.0.1`–`v0.9.x` are published as verified **Pre-releases** on the `epoch: 2` line.
 
-- **Local Runtime Docs Viewer Retired (`v0.4.0`)**: Removed `soc_docs_server.py`, `docs_static/`, port `8766`, and `documentation_viewer` (with automatic `feature_flags.json` migration); documentation access in TUI (`[7]`/`[H]`) and `socctl.py docs` directs cleanly to official GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/`).
-- **Brand Scrub & Public Hygiene Gate (`v0.4.0`)**: Eliminated legacy vendor typography remnants and hardcoded organization domain/project/SIEM fallbacks (`JIRA_DOMAIN`, `JIRA_PROJECT_KEY`, and `SIEM_API_BASE_URL` strictly required fail-closed from `shared/.env`), standardized all test fixtures on RFC 2606 synthetic domains (`corp.example.invalid`), switched default `tmux` session to `soc-antigravity` (with automatic legacy `soc-bot` cleanup), and modularized cloud collaboration policy into `cloud_collab_allowlist` (*Google Workspace Drive* & *SharePoint/OneDrive*).
-- **3-Zone Zero-Standing-Raw Security Vault (`v0.2.0+`) & Unified SemVer (`0.4.0`, `epoch: 2`)**: `0`-second `Zone A` staging leases, `24h` TTL quarantine exclusively on Privacy Gate blocks, `Zone B`/`Zone C` sanitized telemetry, and cross-epoch `5.33.x` ↔ `0.x.y` compatibility.
-- **Verified Pre-release Checksums (`v0.4.0`)**:
-  - `89159aeca63717bf53b67c9bacd4eb74321141d940c00b1cd8c430ec3d43d215  SOC-Automation-v0.4.0-FULL-INSTALL.zip`
-  - `65b491d451de1238d2ef2cc2d6d0e3e3a16db587f34cddbb945ca1959ab2a833  soc-automation-patch-v0.4.0.zip`
-  - `64d34a1541bc55ecec9e11630e3f6de6174b04f082387c7410efd9dfb1c79a8c  soc-automation-manager-tui-v0.4.0.zip`
+- **Modular 7-Hub Antigravity TUI (`soc_automation/tui/`) & Persistent Telemetry Header (`v0.6.0`)**: Refactored monolithic `soc_control_tui.py` into focused modules (`theme.py`, `header_bar.py`, `config_center.py`, `inspector.py`, `storage_lifecycle.py`, `hubs.py`, `app.py`) with a thin compatible entrypoint, 3-line Persistent Telemetry Header Bar, and 7 non-overlapping functional hubs.
+- **All-in-One Configuration Center (`0600`) & 4 Telegram Forum Topics (`v0.6.0`)**: Unified `.env` editor (`JIRA_*`, `SIEM_*`, `GEMINI_API_KEY`, `TELEGRAM_*` including 4 `TELEGRAM_TOPIC_*` thread IDs, `RAW_QUARANTINE_TTL_HOURS`, storage retention) using masked `getpass` prompts, atomic `0600` persistence, and live **Test Connection** checks.
+- **Error/Warning/Failed Inspector & 1-Click Sanitized Copy (`[T]` / `[C]`)**: Border-free Plain-Text viewer toggle (`[T]`) plus `[C]` Troubleshooting Bundle copy scrubbed through privacy sanitization before calling Windows `clip.exe` (with `0600` fallback file).
+- **Storage Lifecycle & Windows Native Launcher (`v0.6.0`)**: Automated pruning (`MAX_BACKUP_ARCHIVES=5`, `.before-*` > 7d), `.jsonl.gz` compression, SQLite `incremental_vacuum`, `scripts/install_windows_launcher.ps1` (`wt.exe -> wsl.exe -> soc-tui` with custom `.ico`), and `[W]` Web Dashboard (`127.0.0.1:8765`) launcher.
+- **Verified Pre-release Checksums (`v0.6.0`)**:
+  - `ec502e5c32b6bc7a99d15b73501fce437ddaf51bee2beced09e239bcd3910ac8  SOC-Automation-v0.6.0-FULL-INSTALL.zip`
+  - `16575259023439c439a1b4255bf369143503c1a6a254d080e2a13b1867b4d494  soc-automation-patch-v0.6.0.zip`
+  - `a32135f3a473ff70c2240093d91f8ab9f76f5a19184e2733124945129c0639e3  soc-automation-manager-tui-v0.6.0.zip`
 
 ## v5.33.3 | TUI v1.32.3 Highlights (*Gemini · Antigravity Patch*)
 

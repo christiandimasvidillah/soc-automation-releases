@@ -57,8 +57,8 @@
     "secondary_language": "en"
   },
   "prerelease": {
-    "version": "v0.4.0",
-    "unified_version": "0.4.0",
+    "version": "v0.6.0",
+    "unified_version": "0.6.0",
     "epoch": 2,
     "edition": "Gemini \u00b7 Antigravity Edition",
     "owner": "Dimas Vidillah Christian",
@@ -66,26 +66,26 @@
     "channel": "prerelease",
     "documentation_url": "https://christiandimasvidillah.github.io/soc-automation-docs/",
     "minimum_runtime_upgrade_from": "5.31.6",
-    "released_at": "2026-11-29T08:22:14.456025+00:00",
-    "release_url": "https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v0.4.0",
+    "released_at": "2026-12-03T00:52:53.599529+00:00",
+    "release_url": "https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v0.6.0",
     "assets": {
       "full_install": {
-        "file": "SOC-Automation-v0.4.0-FULL-INSTALL.zip",
-        "sha256_file": "SOC-Automation-v0.4.0-FULL-INSTALL.zip.sha256",
-        "sha256": "89159aeca63717bf53b67c9bacd4eb74321141d940c00b1cd8c430ec3d43d215",
-        "size_bytes": 461497
+        "file": "SOC-Automation-v0.6.0-FULL-INSTALL.zip",
+        "sha256_file": "SOC-Automation-v0.6.0-FULL-INSTALL.zip.sha256",
+        "sha256": "ec502e5c32b6bc7a99d15b73501fce437ddaf51bee2beced09e239bcd3910ac8",
+        "size_bytes": 511668
       },
       "runtime_patch": {
-        "file": "soc-automation-patch-v0.4.0.zip",
-        "sha256_file": "soc-automation-patch-v0.4.0.zip.sha256",
-        "sha256": "65b491d451de1238d2ef2cc2d6d0e3e3a16db587f34cddbb945ca1959ab2a833",
-        "size_bytes": 359629
+        "file": "soc-automation-patch-v0.6.0.zip",
+        "sha256_file": "soc-automation-patch-v0.6.0.zip.sha256",
+        "sha256": "16575259023439c439a1b4255bf369143503c1a6a254d080e2a13b1867b4d494",
+        "size_bytes": 428122
       },
       "manager_tui_update": {
-        "file": "soc-automation-manager-tui-v0.4.0.zip",
-        "sha256_file": "soc-automation-manager-tui-v0.4.0.zip.sha256",
-        "sha256": "64d34a1541bc55ecec9e11630e3f6de6174b04f082387c7410efd9dfb1c79a8c",
-        "size_bytes": 64170
+        "file": "soc-automation-manager-tui-v0.6.0.zip",
+        "sha256_file": "soc-automation-manager-tui-v0.6.0.zip.sha256",
+        "sha256": "a32135f3a473ff70c2240093d91f8ab9f76f5a19184e2733124945129c0639e3",
+        "size_bytes": 41041
       }
     }
   }
