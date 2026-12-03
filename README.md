@@ -8,72 +8,60 @@ Official stable installer and incremental-update distribution for the **SOC Auto
 
 | Component | Current version | Status |
 |---|---:|---|
-| Runtime | v5.33.3 | Stable (*Gemini · Antigravity Upgrade*) |
-| Manager/TUI | v1.32.3 | Stable cumulative update (*Gemini · Antigravity*) |
-| Full Installer | v5.33.3 | Portable verified release (`SOC-Automation-v5.33.3-FULL-INSTALL.zip`) |
-| Documentation | Indonesia + English | Synchronized for v5.33.3 / TUI v1.32.3 |
+| Runtime | v1.0.0 | General Availability / GA (*Gemini · Antigravity Edition* · `epoch: 2`) |
+| Manager/TUI | v1.0.0 | Unified Manager/TUI & CLI (*Gemini · Antigravity Edition*) |
+| Full Installer | v1.0.0 | Portable verified release (`SOC-Automation-v1.0.0-FULL-INSTALL.zip`) |
+| Documentation | Indonesia + English | Synchronized for `v1.0.0` GA on GitHub Pages |
 
 ## Download
 
-- **Latest Release (v5.33.3):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest
-- **Tag v5.33.3:** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v5.33.3
-- **Next-Gen Pre-release (v0.6.0 · Epoch 2 · Gemini · Antigravity Edition):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v0.6.0
+- **Latest Release (v1.0.0 GA):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest
+- **Tag v1.0.0:** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.0.0
+- **Release Notes:** [RELEASE_NOTES_v1.0.0.md](RELEASE_NOTES_v1.0.0.md)
+- **Previous Epoch 1 Stable (v5.33.3):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v5.33.3
 - **Documentation:** https://christiandimasvidillah.github.io/soc-automation-docs/
 
-## Next-Gen Preview: v0.6.0 · Gemini · Antigravity Edition (Pre-release · Epoch 2)
+## v1.0.0 (General Availability) Highlights (*Gemini · Antigravity Edition · Epoch 2*)
 
-> **Note:** `v5.33.3` remains the recommended **Latest** stable production release until `v1.0.0` General Availability. `v0.0.1`–`v0.9.x` are published as verified **Pre-releases** on the `epoch: 2` line.
+- **Unified Epoch 2 Versioning (`v1.0.0` GA)**: Unifies Runtime, Manager/TUI, and `socctl.py` under one SemVer (`epoch: 2`) with modular `soc_automation/` domain subpackages and atomic cross-epoch upgrade/rollback compatibility with `v5.33.3`.
+- **Ground-Up SIEM Security Operations Console (`127.0.0.1:8765`, Pure Read-Only)**: Full-viewport obsidian dark console with 6-view collapsible left rail, KQL/Time bar, 12-column SVG charts, paginated sortable tables, Right Flyout Inspector, strict `read_only=True` (`0` bytes / `0` `.tmp` files written to `SOC_ROOT`), local-first `viewer_static` asset resolution, and `Console v1.0.0 | Runtime ...` footer identity (local Docs Viewer retired in favor of GitHub Pages `soc-automation-docs`).
+- **Anti-Lag Split-Pane 7-Hub TUI (`soc_automation/tui/`)**: Achieves `<10 ms` keypress frame latency (`7.5s` TTL cache + `erase()/noutrefresh()/doupdate()`), includes All-in-One `.env` Safe Config Center (`0600`) with live *Test Connection*, stdlib `.env` fallback without `python-dotenv`, Plain-Text `[T]` & Sanitized Copy `[C]` Inspector, Storage Lifecycle pruning, and `scripts/install_windows_launcher.ps1`.
+- **Zero-Standing-Raw 3-Zone Security Vault & Deterministic Playbooks**: Enforces `Zone A` (`0700`/`0600`, `O_EXCL|O_NOFOLLOW`, `0s` `try/finally` wipe + `300s` orphan sweep), `Zone A-Q` (`24h` privacy quarantine), `Zone B` (`sanitized/`), and `Zone C` (`events/*.jsonl`), alongside the 100% Non-AI Deterministic Playbook Pattern Miner (`pattern_miner.py`), Telegram 4-Topics routing (`TELEGRAM_TOPIC_*`), and fail-closed privacy & `_classify_fp_decision()` gates.
+- **Verified Clean-Install & Upgrade Sandbox**: Passed automated `test_v100_ga_clean_install_and_upgrade.py` and clean-install verification on `Ubuntu-26.04-SOC-Test`.
 
-- **Modular 7-Hub Antigravity TUI (`soc_automation/tui/`) & Persistent Telemetry Header (`v0.6.0`)**: Refactored monolithic `soc_control_tui.py` into focused modules (`theme.py`, `header_bar.py`, `config_center.py`, `inspector.py`, `storage_lifecycle.py`, `hubs.py`, `app.py`) with a thin compatible entrypoint, 3-line Persistent Telemetry Header Bar, and 7 non-overlapping functional hubs.
-- **All-in-One Configuration Center (`0600`) & 4 Telegram Forum Topics (`v0.6.0`)**: Unified `.env` editor (`JIRA_*`, `SIEM_*`, `GEMINI_API_KEY`, `TELEGRAM_*` including 4 `TELEGRAM_TOPIC_*` thread IDs, `RAW_QUARANTINE_TTL_HOURS`, storage retention) using masked `getpass` prompts, atomic `0600` persistence, and live **Test Connection** checks.
-- **Error/Warning/Failed Inspector & 1-Click Sanitized Copy (`[T]` / `[C]`)**: Border-free Plain-Text viewer toggle (`[T]`) plus `[C]` Troubleshooting Bundle copy scrubbed through privacy sanitization before calling Windows `clip.exe` (with `0600` fallback file).
-- **Storage Lifecycle & Windows Native Launcher (`v0.6.0`)**: Automated pruning (`MAX_BACKUP_ARCHIVES=5`, `.before-*` > 7d), `.jsonl.gz` compression, SQLite `incremental_vacuum`, `scripts/install_windows_launcher.ps1` (`wt.exe -> wsl.exe -> soc-tui` with custom `.ico`), and `[W]` Web Dashboard (`127.0.0.1:8765`) launcher.
-- **Verified Pre-release Checksums (`v0.6.0`)**:
-  - `ec502e5c32b6bc7a99d15b73501fce437ddaf51bee2beced09e239bcd3910ac8  SOC-Automation-v0.6.0-FULL-INSTALL.zip`
-  - `16575259023439c439a1b4255bf369143503c1a6a254d080e2a13b1867b4d494  soc-automation-patch-v0.6.0.zip`
-  - `a32135f3a473ff70c2240093d91f8ab9f76f5a19184e2733124945129c0639e3  soc-automation-manager-tui-v0.6.0.zip`
-
-## v5.33.3 | TUI v1.32.3 Highlights (*Gemini · Antigravity Patch*)
-
-- **Idle / Non-Mutating Mode (`IDLE_NON_MUTATING` in `feature_control.py`, `socctl.py mode`, & TUI `[F]`)**: Keeps `SocMaster` and `Blue`/`Green` workers online and `healthy`/`ready` for live diagnostics and hot-reload while silencing all mutations across Jira tickets, SIEM alerts, Telegram notifications, `playbook_engine`, `autofp`, and `reconcile` (with one-step `resume` back to the prior active profile).
-- **Offline / Stopped-Safe Deploy Mode (`deploy_manager.py`, `socctl.py deploy`)**: Supports atomic `0600`-backed runtime and Manager/TUI upgrades when services are cleanly stopped (`py_compile` + atomic `current` switch + automatic offline rollback without starting services) while preserving strict `in_flight == 0` protection and supervised graceful worker restarts when running.
-- **Reasoning-Aware Live Gemini Readiness Probe (`gemini_key_manager.py`)**: Allocates `max_output_tokens=1024` with a `60s` timeout and minimal `thinking_config` (`LOW` / `MINIMAL`) for reasoning-class models (`gemini-4-*`, `gemini-3.1-pro-preview`, `gemini-pro-latest`) during `socctl.py gemini probe --generate`, preventing hidden thinking tokens from exhausting the output budget so healthy reasoning models accurately report `READY` instead of `EMPTY_RESPONSE` (never retrying `429`/`503`/`404`/`401` states).
-- **Safe Hidden-Input `GEMINI_API_KEY` Rotation (`socctl.py gemini set-key`)**: Hidden `getpass`/`--stdin` input, strict format validation & optional fail-closed live `--verify`, atomic `0600` `shared/.env` persistence (`fcntl.flock` + `fsync` + `os.replace`), immediate `resolve_live_gemini_api_key()` hot-reload, and 12-hex SHA-256 fingerprint-only audit logs (`secrets_disclosed: false`).
-- **Manager/TUI v1.32.3 (`Gemini · Antigravity`)**: Aligns **Gemini API & Model Center** (`[F] Feature Control Center` and `[6] Diagnostics`) and `[P] Playbook Engine Center` with full custom-root portability and all 7 Safe Full Installer gates.
-
-## Verified Checksums (v5.33.3)
+## Verified Checksums (v1.0.0)
 
 ```text
-7c97f77aadbecc1619db5b5e42ab07391fc7b845a5d1b8cb98f96ab97d180190  SOC-Automation-v5.33.3-FULL-INSTALL.zip
-88cf493da8dba1fbbf379887d14105316e9a51f30e1450eb1fa63ca17f527fbf  soc-automation-patch-v5.33.3.zip
-ef232c2800e8f9c27404514fcb4c2428a70024c8bc3ea58de1da55e62dd874f5  soc-automation-manager-tui-v1.32.3.zip
+fb4beec38e1f8971dc0a430b7a995d89a1414cd67a90d4ee77efa82645dbf54c  SOC-Automation-v1.0.0-FULL-INSTALL.zip
+50b67024944f48399a36159c3b0a4bf35291d497d20d853f0d2864d7b09c05a3  soc-automation-patch-v1.0.0.zip
+592b725ff0afb313330d81a25c499572093b269dbd4dab7ddaa0275bd826e49f  soc-automation-manager-tui-v1.0.0.zip
 ```
 
 ## Which Package Should I Use?
 
 ### New installation
 
-Use `SOC-Automation-v5.33.3-FULL-INSTALL.zip`. Supports both the default installation root (`~/SOC-Automation`) and any custom `--root` directory.
+Use `SOC-Automation-v1.0.0-FULL-INSTALL.zip`. Supports both the default installation root (`~/SOC-Automation`) and any custom `--root` directory.
 
-### Existing v5.31.6+ installation
+### Existing v5.31.6+ (`epoch: 1`) or v0.x (`epoch: 2`) installation
 
-Apply `soc-automation-patch-v5.33.3.zip` via TUI Update Manager / `deploy_manager.py`, and apply `soc-automation-manager-tui-v1.32.3.zip` via:
+Apply `soc-automation-patch-v1.0.0.zip` via TUI `[7]` Update Manager / `deploy_manager.py`, and apply `soc-automation-manager-tui-v1.0.0.zip` via:
 
 ```text
 TUI
-→ Update Manager
+→ [7] Release, Backup, Storage Lifecycle & Launcher
 → Apply Manager/TUI update from path
 ```
 
 ## What the Full Installer Contains
 
-- Runtime release files (`v5.33.3`)
-- Manager/TUI control plane (`v1.32.3 · Gemini · Antigravity`)
+- Runtime release files (`v1.0.0` · `epoch: 2`)
+- Manager/TUI control plane (`v1.0.0 · Gemini · Antigravity Edition`)
 - Root-aware `soc-tui` launcher
 - Versioned release layout and atomic `current` symlink
-- Python virtual-environment bootstrap
+- Python virtual-environment bootstrap (with stdlib fallback for `socctl.py` and `soc_control_tui.py`)
 - Bilingual documentation payload (`docs/id/` & `docs/en/`)
-- Status and Documentation viewers
+- Pure read-only local SIEM Security Operations Console (`127.0.0.1:8765`; documentation is hosted on GitHub Pages `soc-automation-docs`)
 - Tests and release-validation metadata
 
 The package does **not** include production credentials, raw SIEM evidence, production databases, audit logs, private keys, or persistent production state.
