@@ -52,7 +52,7 @@ Official stable installer and incremental-update distribution for the **SOC Auto
 
 ```text
 8b38b8276399c48c374959947a888e656ffb3d879950d261f1f12d936ccdc43e  SOC-Automation-v1.0.4-FULL-INSTALL.zip
-52eba19699612fe023278d52d7dbb14c459c30b7c0c5d26ce63250576e4d4969  soc-automation-patch-v1.0.4.zip
+5ccd7f48ab85fe853d81f5486d3f8b89924528c00ad7e466eaa8659667d1c4ce  soc-automation-patch-v1.0.4.zip
 8c46c5a17ac1603b4511110660ed54d1e565b562aafaf7d7859a52af4663a612  soc-automation-manager-tui-v1.0.4.zip
 ```
 

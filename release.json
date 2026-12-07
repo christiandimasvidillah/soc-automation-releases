@@ -31,8 +31,8 @@
     "runtime_patch": {
       "file": "soc-automation-patch-v1.0.4.zip",
       "sha256_file": "soc-automation-patch-v1.0.4.zip.sha256",
-      "sha256": "52eba19699612fe023278d52d7dbb14c459c30b7c0c5d26ce63250576e4d4969",
-      "size_bytes": 692854
+      "sha256": "5ccd7f48ab85fe853d81f5486d3f8b89924528c00ad7e466eaa8659667d1c4ce",
+      "size_bytes": 692855
     },
     "manager_tui_update": {
       "file": "soc-automation-manager-tui-v1.0.4.zip",
