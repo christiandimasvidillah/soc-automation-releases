@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "application": "SOC Automation",
-  "version": "v1.0.2",
-  "unified_version": "1.0.2",
+  "version": "v1.0.3",
+  "unified_version": "1.0.3",
   "epoch": 2,
-  "tui_version": "1.0.2",
+  "tui_version": "1.0.3",
   "edition": "Gemini · Antigravity Edition",
   "upgrade_channel": "Gemini · Antigravity",
   "status": "latest",
@@ -12,33 +12,33 @@
   "release_stage": "ga",
   "owner": "Dimas Vidillah Christian",
   "author": "Dimas Vidillah Christian",
-  "runtime_version": "1.0.2",
-  "manager_tui_version": "1.0.2",
+  "runtime_version": "1.0.3",
+  "manager_tui_version": "1.0.3",
   "minimum_runtime_upgrade_from": "5.31.6",
-  "previous_stable_version": "1.0.1",
-  "released_at": "2026-12-05T10:37:10Z",
-  "published_at": "2026-12-05T10:37:10Z",
+  "previous_stable_version": "1.0.2",
+  "released_at": "2026-12-07T01:28:00Z",
+  "published_at": "2026-12-07T01:28:00Z",
   "documentation_url": "https://christiandimasvidillah.github.io/soc-automation-docs/",
-  "release_url": "https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.0.2",
-  "release_notes_file": "RELEASE_NOTES_v1.0.2.md",
+  "release_url": "https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.0.3",
+  "release_notes_file": "RELEASE_NOTES_v1.0.3.md",
   "assets": {
     "full_install": {
-      "file": "SOC-Automation-v1.0.2-FULL-INSTALL.zip",
-      "sha256_file": "SOC-Automation-v1.0.2-FULL-INSTALL.zip.sha256",
-      "sha256": "81f90d6f2cebe187e0b949c63e3ad13f2130646842dc5e4a18ae7f6dc82230eb",
-      "size_bytes": 610133
+      "file": "SOC-Automation-v1.0.3-FULL-INSTALL.zip",
+      "sha256_file": "SOC-Automation-v1.0.3-FULL-INSTALL.zip.sha256",
+      "sha256": "e047f2b4d7e8e8371375da4e4307814574bed4b99e31afd260354c38b022004a",
+      "size_bytes": 617921
     },
     "runtime_patch": {
-      "file": "soc-automation-patch-v1.0.2.zip",
-      "sha256_file": "soc-automation-patch-v1.0.2.zip.sha256",
-      "sha256": "931ef7260c01bdac67bf2c6cb321b6d323bf13055a6bfeabd971bf682ad9a17b",
-      "size_bytes": 629959
+      "file": "soc-automation-patch-v1.0.3.zip",
+      "sha256_file": "soc-automation-patch-v1.0.3.zip.sha256",
+      "sha256": "3e68d00fbba74752999a408732840bea7681bb3da324511e9d8db6f2dd4c5b9d",
+      "size_bytes": 641222
     },
     "manager_tui_update": {
-      "file": "soc-automation-manager-tui-v1.0.2.zip",
-      "sha256_file": "soc-automation-manager-tui-v1.0.2.zip.sha256",
-      "sha256": "ce64e385e50fa0444030298e8051723b3b0911d9d989020f5f03bec1e4ad1632",
-      "size_bytes": 42395
+      "file": "soc-automation-manager-tui-v1.0.3.zip",
+      "sha256_file": "soc-automation-manager-tui-v1.0.3.zip.sha256",
+      "sha256": "c66713834f7ce66dd67173a9fc55e395c197863683db4b898e126ca753381809",
+      "size_bytes": 42394
     }
   },
   "security_validation": {
