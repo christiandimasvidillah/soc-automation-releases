@@ -1,68 +1,26 @@
 {
-  "schema_version": 1,
   "application": "SOC Automation",
-  "version": "v1.0.7",
-  "unified_version": "1.0.7",
+  "version": "1.0.8",
   "epoch": 2,
-  "tui_version": "1.0.7",
+  "tui_version": "1.0.8",
   "edition": "Gemini \u00b7 Antigravity Edition",
-  "upgrade_channel": "Gemini \u00b7 Antigravity",
-  "status": "latest",
-  "channel": "stable",
-  "release_stage": "ga",
-  "owner": "Dimas Vidillah Christian",
   "author": "Dimas Vidillah Christian",
-  "runtime_version": "1.0.7",
-  "manager_tui_version": "1.0.7",
-  "minimum_runtime_upgrade_from": "5.31.6",
-  "previous_stable_version": "1.0.3",
-  "released_at": "2026-12-07T05:40:01Z",
-  "published_at": "2026-12-08T16:26:55.902430+00:00",
   "documentation_url": "https://christiandimasvidillah.github.io/soc-automation-docs/",
-  "release_url": "https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.0.7",
-  "release_notes_file": "RELEASE_NOTES_v1.0.7.md",
+  "release_stage": "ga",
+  "previous_version": "1.0.7",
+  "published_at": "2026-12-08T23:01:03.599874+00:00",
   "assets": {
-    "full_install": {
-      "file": "SOC-Automation-v1.0.7-FULL-INSTALL.zip",
-      "sha256_file": "SOC-Automation-v1.0.7-FULL-INSTALL.zip.sha256",
-      "sha256": "8b38b8276399c48c374959947a888e656ffb3d879950d261f1f12d936ccdc43e",
-      "size_bytes": 663835
+    "SOC-Automation-v1.0.8-FULL-INSTALL.zip": {
+      "sha256": "446b5e4001900821e45d76c450277d0b05acfc33c8ac6df3de980fb6f0f06280",
+      "size_bytes": 716432
     },
-    "runtime_patch": {
-      "file": "soc-automation-patch-v1.0.7.zip",
-      "sha256_file": "soc-automation-patch-v1.0.7.zip.sha256",
-      "sha256": "5ccd7f48ab85fe853d81f5486d3f8b89924528c00ad7e466eaa8659667d1c4ce",
-      "size_bytes": 692855
+    "soc-automation-patch-v1.0.8.zip": {
+      "sha256": "8f400e24e61e2a28b11b0f473ec6f560acce64aeca47a90af8f8353315935c5f",
+      "size_bytes": 753028
     },
-    "manager_tui_update": {
-      "file": "soc-automation-manager-tui-v1.0.7.zip",
-      "sha256_file": "soc-automation-manager-tui-v1.0.7.zip.sha256",
-      "sha256": "8c46c5a17ac1603b4511110660ed54d1e565b562aafaf7d7859a52af4663a612",
-      "size_bytes": 42800
+    "soc-automation-manager-tui-v1.0.8.zip": {
+      "sha256": "528b667baa3627d9af3e3fdba500b5e38f5beeeee182d12447545b0250ad8edd",
+      "size_bytes": 43961
     }
-  },
-  "security_validation": {
-    "active_source_scan": "pass",
-    "installer_scan": "pass",
-    "release_qualification_gate": "pass",
-    "secret_findings": 0,
-    "generated_installer_compile": "pass",
-    "extracted_installer_compile": "pass",
-    "internal_checksums": "pass",
-    "zip_integrity": "pass",
-    "backup_exclusion": "pass",
-    "production_state_exclusion": "pass"
-  },
-  "acceptance": {
-    "default_root": "pass",
-    "custom_root": "pass",
-    "automatic_root_detection": "pass",
-    "explicit_root": "pass",
-    "interactive_tui": "pass",
-    "ubuntu_26_04_soc_test_clean_install": "pass"
-  },
-  "documentation": {
-    "default_language": "id",
-    "secondary_language": "en"
   }
 }
