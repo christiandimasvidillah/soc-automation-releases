@@ -8,19 +8,24 @@ Official stable installer and incremental-update distribution for the **SOC Auto
 
 | Component | Current version | Status |
 |---|---:|---|
-| Runtime | v1.1.0 | General Availability / GA (*Gemini · Antigravity Edition* · `epoch: 2`) |
-| Manager/TUI | v1.1.0 | Unified Manager/TUI & CLI (*Gemini · Antigravity Edition*) |
-| Full Installer | v1.1.0 | Portable verified release (`SOC-Automation-v1.1.0-FULL-INSTALL.zip`) |
-| Documentation | Indonesia + English | Synchronized for `v1.1.0` Minor Release on GitHub Pages |
+| Runtime | v1.2.0 | General Availability / GA (*Gemini · Antigravity Edition* · `epoch: 2`) |
+| Manager/TUI | v1.2.0 | Unified Manager/TUI & CLI (*Gemini · Antigravity Edition*) |
+| Full Installer | v1.2.0 | Portable verified release (`SOC-Automation-v1.2.0-FULL-INSTALL.zip`) |
+| Documentation | Indonesia + English | Synchronized for `v1.2.0` Minor Release on GitHub Pages |
 
 ## Download
 
-- **Latest Release (v1.1.0):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest
-- **Tag v1.1.0:** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.1.0
-- **Release Notes:** [RELEASE_NOTES_v1.1.0.md](RELEASE_NOTES_v1.1.0.md)
-- **Previous Release (v1.0.9):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.0.9
+- **Latest Release (v1.2.0):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest
+- **Tag v1.2.0:** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.2.0
+- **Release Notes:** [RELEASE_NOTES_v1.2.0.md](RELEASE_NOTES_v1.2.0.md)
+- **Previous Release (v1.1.0):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.1.0
 - **Previous Epoch 1 Stable (v5.33.3):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v5.33.3
 - **Documentation:** https://christiandimasvidillah.github.io/soc-automation-docs/
+
+## v1.2.0 Highlights (*Gemini · Antigravity Edition · Epoch 2*)
+
+- **24-Hour Auto-Quarantine for Gemini 404 Models (`gemini_manager.py`, `ai_health.py`, `operational_alerts.py`)**: Models returning `404` / `NOT_FOUND` are automatically quarantined for 24 hours (`86400` seconds) in `<SOC_ROOT>/shared/gemini_model_quarantine.json` (atomic `chmod 0600`), excluded from `_discover_models()` and `_ordered_usable_models()` until automatic expiry, surfaced in `ai_health.snapshot(..., read_only=True)` with strictly zero disk writes, and accompanied by 1x sanitized operational alert (`GEMINI_MODEL_QUARANTINED_404`, `dedupe_seconds=86400`) per model per 24h window.
+- **Unified Strict Assignee Guard — Option A (`jira_client.py`, `worker_manager.py`, `autofp_service.py`)**: Extracts shared `is_owned_by_other_analyst` and `is_assignee_takeover_allowed` helpers and enforces the assignee guard before `disposition_statuses` in `worker_manager.py` as well as in `autofp_service.poll_once()` (`fields=['key', 'status', 'assignee']`), preventing accidental takeover of another analyst's tickets across Intake, Disposition (`False Incident`, `False Positive`, `Valid Threat`, `Valid Incident`), and Auto-FP (`Waiting`) paths whenever `jira_assignee_takeover=OFF`.
 
 ## v1.1.0 Highlights (*Gemini · Antigravity Edition · Epoch 2*)
 
@@ -60,23 +65,23 @@ Official stable installer and incremental-update distribution for the **SOC Auto
 - **Zero-Standing-Raw 3-Zone Security Vault & Deterministic Playbooks**: Enforces `Zone A` (`0700`/`0600`, `O_EXCL|O_NOFOLLOW`, `0s` `try/finally` wipe + `300s` orphan sweep), `Zone A-Q` (`24h` privacy quarantine), `Zone B` (`sanitized/`), and `Zone C` (`events/*.jsonl`), alongside the 100% Non-AI Deterministic Playbook Pattern Miner (`pattern_miner.py`), Telegram 4-Topics routing (`TELEGRAM_TOPIC_*`), and fail-closed privacy & `_classify_fp_decision()` gates.
 - **Verified Clean-Install & Upgrade Sandbox**: Passed automated `test_v100_ga_clean_install_and_upgrade.py` and clean-install verification on `Ubuntu-26.04-SOC-Test`.
 
-## Verified Checksums (v1.1.0)
+## Verified Checksums (v1.2.0)
 
 ```text
-e454337e5d141bbc897fbc915d335a863acdce3ce06824bd2545d0b45603f481  SOC-Automation-v1.1.0-FULL-INSTALL.zip
-9ae5c63190113d3718c2c11dce9d83c89838d5429b090341054182a1ce8cf01a  soc-automation-patch-v1.1.0.zip
-664021cb3e82341d784d699effd3ae44a02dd9a187330945c711809a18cdc6ce  soc-automation-manager-tui-v1.1.0.zip
+25611a10276f207ccb622e4a346a94a1fc02376a2c7ef99462bcde22f9ae9bca  SOC-Automation-v1.2.0-FULL-INSTALL.zip
+c9f5fe55222790dc79b0294519b55d68f626c9c8c2dcee15c1b9e54124c95e58  soc-automation-patch-v1.2.0.zip
+ecc8565b560e7bdc414da625e5a3c3ed002abea8eedfb188d4aa2fb255bdca94  soc-automation-manager-tui-v1.2.0.zip
 ```
 
 ## Which Package Should I Use?
 
 ### New installation
 
-Use `SOC-Automation-v1.1.0-FULL-INSTALL.zip`. Supports both the default installation root (`~/SOC-Automation`) and any custom `--root` directory.
+Use `SOC-Automation-v1.2.0-FULL-INSTALL.zip`. Supports both the default installation root (`~/SOC-Automation`) and any custom `--root` directory.
 
 ### Existing v5.31.6+ (`epoch: 1`) or v0.x (`epoch: 2`) installation
 
-Apply `soc-automation-patch-v1.1.0.zip` via TUI `[7]` Update Manager / `deploy_manager.py`, and apply `soc-automation-manager-tui-v1.1.0.zip` via:
+Apply `soc-automation-patch-v1.2.0.zip` via TUI `[7]` Update Manager / `deploy_manager.py`, and apply `soc-automation-manager-tui-v1.2.0.zip` via:
 
 ```text
 TUI
@@ -86,8 +91,8 @@ TUI
 
 ## What the Full Installer Contains
 
-- Runtime release files (`v1.0.9` · `epoch: 2`)
-- Manager/TUI control plane (`v1.0.9 · Gemini · Antigravity Edition`)
+- Runtime release files (`v1.2.0` · `epoch: 2`)
+- Manager/TUI control plane (`v1.2.0 · Gemini · Antigravity Edition`)
 - Root-aware `soc-tui` launcher
 - Versioned release layout and atomic `current` symlink
 - Python virtual-environment bootstrap (with stdlib fallback for `socctl.py` and `soc_control_tui.py`)
