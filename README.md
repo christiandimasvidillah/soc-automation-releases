@@ -8,22 +8,25 @@ Official stable installer and incremental-update distribution for the **SOC Auto
 
 | Component | Current version | Status |
 |---|---:|---|
-| Runtime | v1.2.0 | General Availability / GA (*Gemini · Antigravity Edition* · `epoch: 2`) |
-| Manager/TUI | v1.2.0 | Unified Manager/TUI & CLI (*Gemini · Antigravity Edition*) |
-| Full Installer | v1.2.0 | Portable verified release (`SOC-Automation-v1.2.0-FULL-INSTALL.zip`) |
-| Documentation | Indonesia + English | Synchronized for `v1.2.0` Minor Release on GitHub Pages |
+| Runtime | v1.3.0 | General Availability / GA (*Gemini · Antigravity Edition* · `epoch: 2`) |
+| Manager/TUI | v1.3.0 | Unified Manager/TUI & CLI (*Gemini · Antigravity Edition*) |
+| Full Installer | v1.3.0 | Portable verified release (`SOC-Automation-v1.3.0-FULL-INSTALL.zip`) |
+| Documentation | Indonesia + English | Synchronized for `v1.3.0` Minor Release on GitHub Pages |
 
 ## Download
 
-- **Latest Release (v1.2.0):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest
-- **Tag v1.2.0:** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.2.0
-- **Release Notes:** [RELEASE_NOTES_v1.2.0.md](RELEASE_NOTES_v1.2.0.md)
+- **Latest Release (v1.3.0):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest
+- **Tag v1.3.0:** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.3.0
+- **Release Notes:** [RELEASE_NOTES_v1.3.0.md](RELEASE_NOTES_v1.3.0.md)
 - **Previous Release (v1.1.0):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.1.0
 - **Previous Epoch 1 Stable (v5.33.3):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v5.33.3
 - **Documentation:** https://christiandimasvidillah.github.io/soc-automation-docs/
 
-## v1.2.0 Highlights (*Gemini · Antigravity Edition · Epoch 2*)
+## v1.3.0 Highlights (*Gemini · Antigravity Edition · Epoch 2*)
 
+- **Unified Regression Gate (`scripts/run_regression_suite.py` & `socctl.py verify`)**: Stdlib-only runner combining milestone regression suites (`fast`/`core`/`all`), `release_qualification_gate.py`, and `--scan-only` secret scanning, plus `socctl.py deploy --verify`.
+- **Gemini 404 Quarantine Observability (`soc-control-bot` & Web SIEM Console)**: Strictly read-only (`0-write`, CSP-clean) active model and 24-hour 404 quarantine visibility (count + remaining TTL) in both Telegram Control Panel and Web SIEM Console Health view.
+- **3-Repo Release Orchestrator (`scripts/release_orchestrator.py`)**: Automates 3-archive builds, `--scan-package` security scans, `updates/applied/` patch restoration with `SHA256SUMS` verification, and mandatory 3-repo GitHub sync audits.
 - **24-Hour Auto-Quarantine for Gemini 404 Models (`gemini_manager.py`, `ai_health.py`, `operational_alerts.py`)**: Models returning `404` / `NOT_FOUND` are automatically quarantined for 24 hours (`86400` seconds) in `<SOC_ROOT>/shared/gemini_model_quarantine.json` (atomic `chmod 0600`), excluded from `_discover_models()` and `_ordered_usable_models()` until automatic expiry, surfaced in `ai_health.snapshot(..., read_only=True)` with strictly zero disk writes, and accompanied by 1x sanitized operational alert (`GEMINI_MODEL_QUARANTINED_404`, `dedupe_seconds=86400`) per model per 24h window.
 - **Unified Strict Assignee Guard — Option A (`jira_client.py`, `worker_manager.py`, `autofp_service.py`)**: Extracts shared `is_owned_by_other_analyst` and `is_assignee_takeover_allowed` helpers and enforces the assignee guard before `disposition_statuses` in `worker_manager.py` as well as in `autofp_service.poll_once()` (`fields=['key', 'status', 'assignee']`), preventing accidental takeover of another analyst's tickets across Intake, Disposition (`False Incident`, `False Positive`, `Valid Threat`, `Valid Incident`), and Auto-FP (`Waiting`) paths whenever `jira_assignee_takeover=OFF`.
 
@@ -65,23 +68,23 @@ Official stable installer and incremental-update distribution for the **SOC Auto
 - **Zero-Standing-Raw 3-Zone Security Vault & Deterministic Playbooks**: Enforces `Zone A` (`0700`/`0600`, `O_EXCL|O_NOFOLLOW`, `0s` `try/finally` wipe + `300s` orphan sweep), `Zone A-Q` (`24h` privacy quarantine), `Zone B` (`sanitized/`), and `Zone C` (`events/*.jsonl`), alongside the 100% Non-AI Deterministic Playbook Pattern Miner (`pattern_miner.py`), Telegram 4-Topics routing (`TELEGRAM_TOPIC_*`), and fail-closed privacy & `_classify_fp_decision()` gates.
 - **Verified Clean-Install & Upgrade Sandbox**: Passed automated `test_v100_ga_clean_install_and_upgrade.py` and clean-install verification on `Ubuntu-26.04-SOC-Test`.
 
-## Verified Checksums (v1.2.0)
+## Verified Checksums (v1.3.0)
 
 ```text
-25611a10276f207ccb622e4a346a94a1fc02376a2c7ef99462bcde22f9ae9bca  SOC-Automation-v1.2.0-FULL-INSTALL.zip
-c9f5fe55222790dc79b0294519b55d68f626c9c8c2dcee15c1b9e54124c95e58  soc-automation-patch-v1.2.0.zip
-ecc8565b560e7bdc414da625e5a3c3ed002abea8eedfb188d4aa2fb255bdca94  soc-automation-manager-tui-v1.2.0.zip
+72cb586e1b97d301696ba83cc220968bd2d08e684e8bca0ac3c15e6d6955e15e  SOC-Automation-v1.3.0-FULL-INSTALL.zip
+866126a5574e0bea0a65a788a647c85960269af63a192af6f071417353c774fe  soc-automation-patch-v1.3.0.zip
+d99e1987884f6383ebadcc0ceef467906217b0ba275e03ded92d00a2485eed34  soc-automation-manager-tui-v1.3.0.zip
 ```
 
 ## Which Package Should I Use?
 
 ### New installation
 
-Use `SOC-Automation-v1.2.0-FULL-INSTALL.zip`. Supports both the default installation root (`~/SOC-Automation`) and any custom `--root` directory.
+Use `SOC-Automation-v1.3.0-FULL-INSTALL.zip`. Supports both the default installation root (`~/SOC-Automation`) and any custom `--root` directory.
 
 ### Existing v5.31.6+ (`epoch: 1`) or v0.x (`epoch: 2`) installation
 
-Apply `soc-automation-patch-v1.2.0.zip` via TUI `[7]` Update Manager / `deploy_manager.py`, and apply `soc-automation-manager-tui-v1.2.0.zip` via:
+Apply `soc-automation-patch-v1.3.0.zip` via TUI `[7]` Update Manager / `deploy_manager.py`, and apply `soc-automation-manager-tui-v1.3.0.zip` via:
 
 ```text
 TUI
@@ -91,8 +94,8 @@ TUI
 
 ## What the Full Installer Contains
 
-- Runtime release files (`v1.2.0` · `epoch: 2`)
-- Manager/TUI control plane (`v1.2.0 · Gemini · Antigravity Edition`)
+- Runtime release files (`v1.3.0` · `epoch: 2`)
+- Manager/TUI control plane (`v1.3.0 · Gemini · Antigravity Edition`)
 - Root-aware `soc-tui` launcher
 - Versioned release layout and atomic `current` symlink
 - Python virtual-environment bootstrap (with stdlib fallback for `socctl.py` and `soc_control_tui.py`)
