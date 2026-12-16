@@ -8,18 +8,26 @@ Official stable installer and incremental-update distribution for the **SOC Auto
 
 | Component | Current version | Status |
 |---|---:|---|
-| Runtime | v1.0.9 | General Availability / GA (*Gemini · Antigravity Edition* · `epoch: 2`) |
-| Manager/TUI | v1.0.9 | Unified Manager/TUI & CLI (*Gemini · Antigravity Edition*) |
-| Full Installer | v1.0.9 | Portable verified release (`SOC-Automation-v1.0.9-FULL-INSTALL.zip`) |
-| Documentation | Indonesia + English | Synchronized for `v1.0.9` GA Patch on GitHub Pages |
+| Runtime | v1.1.0 | General Availability / GA (*Gemini · Antigravity Edition* · `epoch: 2`) |
+| Manager/TUI | v1.1.0 | Unified Manager/TUI & CLI (*Gemini · Antigravity Edition*) |
+| Full Installer | v1.1.0 | Portable verified release (`SOC-Automation-v1.1.0-FULL-INSTALL.zip`) |
+| Documentation | Indonesia + English | Synchronized for `v1.1.0` Minor Release on GitHub Pages |
 
 ## Download
 
-- **Latest Release (v1.0.9 GA Patch):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest
-- **Tag v1.0.9:** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.0.9
-- **Release Notes:** [RELEASE_NOTES_v1.0.9.md](RELEASE_NOTES_v1.0.9.md)
+- **Latest Release (v1.1.0):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest
+- **Tag v1.1.0:** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.1.0
+- **Release Notes:** [RELEASE_NOTES_v1.1.0.md](RELEASE_NOTES_v1.1.0.md)
+- **Previous Release (v1.0.9):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.0.9
 - **Previous Epoch 1 Stable (v5.33.3):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v5.33.3
 - **Documentation:** https://christiandimasvidillah.github.io/soc-automation-docs/
+
+## v1.1.0 Highlights (*Gemini · Antigravity Edition · Epoch 2*)
+
+- **Assignee Takeover Toggle & 2-Layer Analyst Guard (`jira_assignee_takeover`)**: Adds the `jira_assignee_takeover` feature flag (default `OFF`) to `feature_control.py` with a 2-layer race-safe guard in `worker_manager.py` and `jira_client.py` so Jira tickets already assigned to another analyst are skipped automatically unless explicitly enabled via TUI or Telegram.
+- **Unified Shift Auto-Start Lifecycle (`stack_control.py` & `start_all_services.py`)**: Aligns `Start All` and `Restart All` across TUI, `socctl` CLI, and Telegram Control Panel to enable `systemd --user` auto-start (`ALL_ENABLED`), while `Stop All` disables auto-start (`ALL_DISABLED`) for clean Off-Shift posture.
+- **Telegram Control Panel & Exception-Only Watchdog v3.3 (`scripts/soc_control_bot.py`)**: Consolidates the Telegram remote control bot into the main codebase with a mobile-friendly `4 × 2` button layout, live `Takeover: ON/OFF` toggle, direct `socctl.py stack` execution, `httpx` secret-log redaction, and `systemd`-state-aware Watchdog alerts (silent during `OFF_SHIFT`, single alert on crash/OOM).
+- **Gemini Fallback Rotation Hygiene (`config.py` & `gemini_manager.py`)**: Removes retired `gemini-4-argon` (`404 NOT_FOUND`) from the active rotation list so all 18 fallback models remain `AVAILABLE`.
 
 ## v1.0.9 (GA Patch) Highlights (*Gemini · Antigravity Edition · Epoch 2*)
 
@@ -52,23 +60,23 @@ Official stable installer and incremental-update distribution for the **SOC Auto
 - **Zero-Standing-Raw 3-Zone Security Vault & Deterministic Playbooks**: Enforces `Zone A` (`0700`/`0600`, `O_EXCL|O_NOFOLLOW`, `0s` `try/finally` wipe + `300s` orphan sweep), `Zone A-Q` (`24h` privacy quarantine), `Zone B` (`sanitized/`), and `Zone C` (`events/*.jsonl`), alongside the 100% Non-AI Deterministic Playbook Pattern Miner (`pattern_miner.py`), Telegram 4-Topics routing (`TELEGRAM_TOPIC_*`), and fail-closed privacy & `_classify_fp_decision()` gates.
 - **Verified Clean-Install & Upgrade Sandbox**: Passed automated `test_v100_ga_clean_install_and_upgrade.py` and clean-install verification on `Ubuntu-26.04-SOC-Test`.
 
-## Verified Checksums (v1.0.9)
+## Verified Checksums (v1.1.0)
 
 ```text
-30e3d9ce43d2f91cb39c6ef0776ef5bebd6b887a4a51351c5bcfad600c48cff3  SOC-Automation-v1.0.9-FULL-INSTALL.zip
-16466a33968de72712a2deb313f3db61f7d28dad4b7b0eae8b59e4720872fd83  soc-automation-patch-v1.0.9.zip
-a3e57013dae63a5eaea60a814d7ca488040a2e1e82dad4dbb8736cab19e90aa6  soc-automation-manager-tui-v1.0.9.zip
+e454337e5d141bbc897fbc915d335a863acdce3ce06824bd2545d0b45603f481  SOC-Automation-v1.1.0-FULL-INSTALL.zip
+9ae5c63190113d3718c2c11dce9d83c89838d5429b090341054182a1ce8cf01a  soc-automation-patch-v1.1.0.zip
+664021cb3e82341d784d699effd3ae44a02dd9a187330945c711809a18cdc6ce  soc-automation-manager-tui-v1.1.0.zip
 ```
 
 ## Which Package Should I Use?
 
 ### New installation
 
-Use `SOC-Automation-v1.0.9-FULL-INSTALL.zip`. Supports both the default installation root (`~/SOC-Automation`) and any custom `--root` directory.
+Use `SOC-Automation-v1.1.0-FULL-INSTALL.zip`. Supports both the default installation root (`~/SOC-Automation`) and any custom `--root` directory.
 
 ### Existing v5.31.6+ (`epoch: 1`) or v0.x (`epoch: 2`) installation
 
-Apply `soc-automation-patch-v1.0.9.zip` via TUI `[7]` Update Manager / `deploy_manager.py`, and apply `soc-automation-manager-tui-v1.0.9.zip` via:
+Apply `soc-automation-patch-v1.1.0.zip` via TUI `[7]` Update Manager / `deploy_manager.py`, and apply `soc-automation-manager-tui-v1.1.0.zip` via:
 
 ```text
 TUI
