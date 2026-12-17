@@ -8,49 +8,48 @@ Official stable installer and incremental-update distribution for the **SOC Auto
 
 | Component | Current version | Status |
 |---|---:|---|
-| Runtime | v1.4.0 | General Availability / GA (*Gemini · Antigravity Edition* · `epoch: 2`) |
-| Manager/TUI | v1.4.0 | Unified Manager/TUI & CLI (*Gemini · Antigravity Edition*) |
-| Full Installer | v1.4.0 | Portable verified release (`SOC-Automation-v1.4.0-FULL-INSTALL.zip`) |
-| Documentation | Indonesia + English | Synchronized for `v1.4.0` Minor Release on GitHub Pages |
+| Runtime | v1.4.1 | General Availability / GA (*Gemini · Antigravity Edition* · `epoch: 2`) |
+| Manager/TUI | v1.4.1 | Unified Manager/TUI & CLI (*Gemini · Antigravity Edition*) |
+| Full Installer | v1.4.1 | Portable verified release (`SOC-Automation-v1.4.1-FULL-INSTALL.zip`) |
+| Documentation | Indonesia + English | Synchronized for `v1.4.1` Minor Release on GitHub Pages |
 
 ## Download
 
-- **Latest Release (v1.4.0):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest
-- **Tag v1.4.0:** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.4.0
-- **Release Notes:** [RELEASE_NOTES_v1.4.0.md](RELEASE_NOTES_v1.4.0.md)
-- **Previous Release (v1.3.0):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.3.0
+- **Latest Release (v1.4.1):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest
+- **Tag v1.4.1:** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.4.1
+- **Release Notes:** [RELEASE_NOTES_v1.4.1.md](RELEASE_NOTES_v1.4.1.md)
+- **Previous Release (v1.4.0):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.4.0
 - **Previous Epoch 1 Stable (v5.33.3):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v5.33.3
 - **Documentation:** https://christiandimasvidillah.github.io/soc-automation-docs/
 
-## v1.4.0 Highlights (*Gemini · Antigravity Edition · Epoch 2*)
+## v1.4.1 Highlights (*Gemini · Antigravity Edition · Epoch 2*)
 
-- **Automated Shift Scheduler (`soc_automation/shift_scheduler.py` & `socctl.py schedule`)**: Stdlib-only CSV-driven shift scheduler (`shared/shift_schedule.csv`) supporting lead-in warm-up (`5m`), graceful drain (`15m`), `HARD_STOP` (`stop-all --disable-autostart`) or `SOFT_IDLE` (`mode idle`), strictly edge-triggered once per shift with `systemd --user` 1-minute timer (`soc-shift-scheduler.timer`).
-- **Decoupled Post-Shift Automation Hook**: Executes an optional user-configured local script once per finished shift (`+20m` delay) with standardized shift environment variables (`SOC_SHIFT_START`, `SOC_SHIFT_END`, `SOC_SHIFT_LABEL`).
-- **Read-Only Schedule Observability**: Exposes `/api/schedule`, adds a `Shift Scheduler` card to the Web SIEM Console Health view, and displays shift status in the Telegram Control Panel (`soc-control-bot`).
+- **TUI Hub `[2]` Shift Scheduler Submenu (`soc_automation/tui/hubs.py`)**: Adds an interactive *Shift Scheduler & CSV Schedule Import* menu directly inside `soc-tui` to inspect active/next shifts, import `schedule.csv` by pasting a Windows or WSL path, toggle the scheduler ON/OFF, switch off-shift policies (`HARD_STOP` ↔ `SOFT_IDLE`), run dry-run previews, and install/sync `soc-shift-scheduler.timer`.
+- **Fail-Closed Atomic CSV Import & Merge (`shift_scheduler.py` & `socctl.py schedule import`)**: Automatically normalizes Windows Explorer *Copy as path* strings (`"D:\..."` → `/mnt/d/...`), validates headers and timestamps before touching production state, supports chronological deduplicated **`merge`** (ideal for monthly rollovers) or **`replace`** modes, writes `0600` backups to `shared/backups/`, and atomically updates `shared/shift_schedule.csv` (`0600`).
 
 > **Previous Release Highlights & Full Changelog:**  
-> Complete chronological highlights for earlier versions (`v1.3.0`, `v1.2.0`, `v1.1.0`, `v1.0.x`, `v0.x`, and Epoch 1 `v5.x`) are maintained in the official bilingual documentation:  
+> Complete chronological highlights for earlier versions (`v1.4.0`, `v1.3.0`, `v1.2.0`, `v1.1.0`, `v1.0.x`, `v0.x`, and Epoch 1 `v5.x`) are maintained in the official bilingual documentation:  
 > - **Version History (English):** https://christiandimasvidillah.github.io/soc-automation-docs/en/version-history.html  
 > - **Riwayat Versi (Bahasa Indonesia):** https://christiandimasvidillah.github.io/soc-automation-docs/id/version-history.html  
 > - **All GitHub Releases & Release Notes:** https://github.com/christiandimasvidillah/soc-automation-releases/releases
 
-## Verified Checksums (v1.4.0)
+## Verified Checksums (v1.4.1)
 
 ```text
-f0c41890d0ee6844a3f6e6565bd666da9fadcc7752437823c513544a3f9922c0  SOC-Automation-v1.4.0-FULL-INSTALL.zip
-0c2a253fdb6da94706c2494761f9c3485a72f3f1aed4d9ccc172add1c58bc386  soc-automation-patch-v1.4.0.zip
-52e2e747894983348b77fa75859c0cc2ba12734cae686257938c03551084a85b  soc-automation-manager-tui-v1.4.0.zip
+69c0f0741a9ad94cff62bbaa76bfbdc88f72e465108928b512cd8812e9786e1f  SOC-Automation-v1.4.1-FULL-INSTALL.zip
+14577a0d3581589a71b5148a359778735f5b9e6c8f6c7cc11adae7dd638c68bf  soc-automation-patch-v1.4.1.zip
+1fb9d786159282616332dcde4cc993d23b83994c912d6dc510a00e4a3bd34600  soc-automation-manager-tui-v1.4.1.zip
 ```
 
 ## Which Package Should I Use?
 
 ### New installation
 
-Use `SOC-Automation-v1.4.0-FULL-INSTALL.zip`. Supports both the default installation root (`~/SOC-Automation`) and any custom `--root` directory.
+Use `SOC-Automation-v1.4.1-FULL-INSTALL.zip`. Supports both the default installation root (`~/SOC-Automation`) and any custom `--root` directory.
 
 ### Existing v5.31.6+ (`epoch: 1`) or v0.x (`epoch: 2`) installation
 
-Apply `soc-automation-patch-v1.4.0.zip` via TUI `[7]` Update Manager / `deploy_manager.py`, and apply `soc-automation-manager-tui-v1.4.0.zip` via:
+Apply `soc-automation-patch-v1.4.1.zip` via TUI `[7]` Update Manager / `deploy_manager.py`, and apply `soc-automation-manager-tui-v1.4.1.zip` via:
 
 ```text
 TUI
@@ -60,8 +59,8 @@ TUI
 
 ## What the Full Installer Contains
 
-- Runtime release files (`v1.4.0` · `epoch: 2`)
-- Manager/TUI control plane (`v1.4.0 · Gemini · Antigravity Edition`)
+- Runtime release files (`v1.4.1` · `epoch: 2`)
+- Manager/TUI control plane (`v1.4.1 · Gemini · Antigravity Edition`)
 - Root-aware `soc-tui` launcher
 - Versioned release layout and atomic `current` symlink
 - Python virtual-environment bootstrap (with stdlib fallback for `socctl.py` and `soc_control_tui.py`)
