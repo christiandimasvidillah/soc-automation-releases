@@ -8,22 +8,25 @@ Official stable installer and incremental-update distribution for the **SOC Auto
 
 | Component | Current version | Status |
 |---|---:|---|
-| Runtime | v1.3.0 | General Availability / GA (*Gemini · Antigravity Edition* · `epoch: 2`) |
-| Manager/TUI | v1.3.0 | Unified Manager/TUI & CLI (*Gemini · Antigravity Edition*) |
-| Full Installer | v1.3.0 | Portable verified release (`SOC-Automation-v1.3.0-FULL-INSTALL.zip`) |
-| Documentation | Indonesia + English | Synchronized for `v1.3.0` Minor Release on GitHub Pages |
+| Runtime | v1.4.0 | General Availability / GA (*Gemini · Antigravity Edition* · `epoch: 2`) |
+| Manager/TUI | v1.4.0 | Unified Manager/TUI & CLI (*Gemini · Antigravity Edition*) |
+| Full Installer | v1.4.0 | Portable verified release (`SOC-Automation-v1.4.0-FULL-INSTALL.zip`) |
+| Documentation | Indonesia + English | Synchronized for `v1.4.0` Minor Release on GitHub Pages |
 
 ## Download
 
-- **Latest Release (v1.3.0):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest
-- **Tag v1.3.0:** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.3.0
-- **Release Notes:** [RELEASE_NOTES_v1.3.0.md](RELEASE_NOTES_v1.3.0.md)
+- **Latest Release (v1.4.0):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest
+- **Tag v1.4.0:** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.4.0
+- **Release Notes:** [RELEASE_NOTES_v1.4.0.md](RELEASE_NOTES_v1.4.0.md)
 - **Previous Release (v1.1.0):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v1.1.0
 - **Previous Epoch 1 Stable (v5.33.3):** https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v5.33.3
 - **Documentation:** https://christiandimasvidillah.github.io/soc-automation-docs/
 
-## v1.3.0 Highlights (*Gemini · Antigravity Edition · Epoch 2*)
+## v1.4.0 Highlights (*Gemini · Antigravity Edition · Epoch 2*)
 
+- **Automated Shift Scheduler (`soc_automation/shift_scheduler.py` & `socctl.py schedule`)**: Stdlib-only CSV-driven shift scheduler (`shared/shift_schedule.csv`) supporting lead-in warm-up (`5m`), graceful drain (`15m`), `HARD_STOP` (`stop-all --disable-autostart`) or `SOFT_IDLE` (`mode idle`), strictly edge-triggered once per shift with `systemd --user` 1-minute timer (`soc-shift-scheduler.timer`).
+- **Decoupled Post-Shift Automation Hook**: Executes an optional user-configured local script once per finished shift (`+20m` delay) with standardized shift environment variables (`SOC_SHIFT_START`, `SOC_SHIFT_END`, `SOC_SHIFT_LABEL`).
+- **Read-Only Schedule Observability**: Exposes `/api/schedule`, adds a `Shift Scheduler` card to the Web SIEM Console Health view, and displays shift status in the Telegram Control Panel (`soc-control-bot`).
 - **Unified Regression Gate (`scripts/run_regression_suite.py` & `socctl.py verify`)**: Stdlib-only runner combining milestone regression suites (`fast`/`core`/`all`), `release_qualification_gate.py`, and `--scan-only` secret scanning, plus `socctl.py deploy --verify`.
 - **Gemini 404 Quarantine Observability (`soc-control-bot` & Web SIEM Console)**: Strictly read-only (`0-write`, CSP-clean) active model and 24-hour 404 quarantine visibility (count + remaining TTL) in both Telegram Control Panel and Web SIEM Console Health view.
 - **3-Repo Release Orchestrator (`scripts/release_orchestrator.py`)**: Automates 3-archive builds, `--scan-package` security scans, `updates/applied/` patch restoration with `SHA256SUMS` verification, and mandatory 3-repo GitHub sync audits.
@@ -68,23 +71,23 @@ Official stable installer and incremental-update distribution for the **SOC Auto
 - **Zero-Standing-Raw 3-Zone Security Vault & Deterministic Playbooks**: Enforces `Zone A` (`0700`/`0600`, `O_EXCL|O_NOFOLLOW`, `0s` `try/finally` wipe + `300s` orphan sweep), `Zone A-Q` (`24h` privacy quarantine), `Zone B` (`sanitized/`), and `Zone C` (`events/*.jsonl`), alongside the 100% Non-AI Deterministic Playbook Pattern Miner (`pattern_miner.py`), Telegram 4-Topics routing (`TELEGRAM_TOPIC_*`), and fail-closed privacy & `_classify_fp_decision()` gates.
 - **Verified Clean-Install & Upgrade Sandbox**: Passed automated `test_v100_ga_clean_install_and_upgrade.py` and clean-install verification on `Ubuntu-26.04-SOC-Test`.
 
-## Verified Checksums (v1.3.0)
+## Verified Checksums (v1.4.0)
 
 ```text
-72cb586e1b97d301696ba83cc220968bd2d08e684e8bca0ac3c15e6d6955e15e  SOC-Automation-v1.3.0-FULL-INSTALL.zip
-866126a5574e0bea0a65a788a647c85960269af63a192af6f071417353c774fe  soc-automation-patch-v1.3.0.zip
-d99e1987884f6383ebadcc0ceef467906217b0ba275e03ded92d00a2485eed34  soc-automation-manager-tui-v1.3.0.zip
+f0c41890d0ee6844a3f6e6565bd666da9fadcc7752437823c513544a3f9922c0  SOC-Automation-v1.4.0-FULL-INSTALL.zip
+0c2a253fdb6da94706c2494761f9c3485a72f3f1aed4d9ccc172add1c58bc386  soc-automation-patch-v1.4.0.zip
+52e2e747894983348b77fa75859c0cc2ba12734cae686257938c03551084a85b  soc-automation-manager-tui-v1.4.0.zip
 ```
 
 ## Which Package Should I Use?
 
 ### New installation
 
-Use `SOC-Automation-v1.3.0-FULL-INSTALL.zip`. Supports both the default installation root (`~/SOC-Automation`) and any custom `--root` directory.
+Use `SOC-Automation-v1.4.0-FULL-INSTALL.zip`. Supports both the default installation root (`~/SOC-Automation`) and any custom `--root` directory.
 
 ### Existing v5.31.6+ (`epoch: 1`) or v0.x (`epoch: 2`) installation
 
-Apply `soc-automation-patch-v1.3.0.zip` via TUI `[7]` Update Manager / `deploy_manager.py`, and apply `soc-automation-manager-tui-v1.3.0.zip` via:
+Apply `soc-automation-patch-v1.4.0.zip` via TUI `[7]` Update Manager / `deploy_manager.py`, and apply `soc-automation-manager-tui-v1.4.0.zip` via:
 
 ```text
 TUI
@@ -94,8 +97,8 @@ TUI
 
 ## What the Full Installer Contains
 
-- Runtime release files (`v1.3.0` · `epoch: 2`)
-- Manager/TUI control plane (`v1.3.0 · Gemini · Antigravity Edition`)
+- Runtime release files (`v1.4.0` · `epoch: 2`)
+- Manager/TUI control plane (`v1.4.0 · Gemini · Antigravity Edition`)
 - Root-aware `soc-tui` launcher
 - Versioned release layout and atomic `current` symlink
 - Python virtual-environment bootstrap (with stdlib fallback for `socctl.py` and `soc_control_tui.py`)
