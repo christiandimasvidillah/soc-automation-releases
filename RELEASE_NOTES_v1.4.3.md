@@ -1,0 +1,6 @@
+# SOC Automation v1.4.3 — Targeted Assignee Takeover Allowlist & Telegram Control
+
+## Highlights
+
+- **Targeted Assignee Takeover Policy (`soc_automation/takeover_policy.py`, `jira_client.py`, `worker_manager.py`, `autofp_service.py`)**: Adds customizable target assignee allowlists (name/email/`accountId`, e.g., `Kennan`) persisted atomically with `0600` permissions (`shared/control/assignee_takeover_policy.json`) and strict status filtering (`Open`, `L1 Analysis`, `Waiting for User Confirmation`, `Waiting`). Terminal statuses (`Done`, `Closed`, `Resolved`) and disposition statuses (`False Incident`, `False Positive`, `Valid Threat`, `Valid Incident`) are hard-blocked across both Layer-1 and Layer-2 race-safe checks, while tickets owned by non-targeted analysts remain protected by the Strict Guard.
+- **TUI Hub `[2]`, `socctl.py takeover` CLI & Full Telegram Control (`tui/hubs.py`, `socctl.py`, `soc_control_bot.py`)**: Upgrades the Hub `[2]` Assignee Takeover menu, adds `socctl.py takeover {status,on,off,set-targets,clear-targets,set-statuses}`, surfaces live target badges, an inline `Target Takeover` button, and target-aware ON confirmation prompts, and adds `/takeover {status,set,on,off,clear,statuses}` behind `_is_authorized()`.
