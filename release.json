@@ -1,26 +1,26 @@
 {
   "application": "SOC Automation",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "epoch": 2,
-  "tui_version": "1.4.1",
+  "tui_version": "1.4.2",
   "edition": "Gemini · Antigravity Edition",
   "author": "Dimas Vidillah Christian",
   "documentation_url": "https://christiandimasvidillah.github.io/soc-automation-docs/",
   "release_stage": "ga",
-  "previous_version": "1.4.0",
-  "published_at": "2026-12-17T00:54:26.943270+00:00",
+  "previous_version": "1.4.1",
+  "published_at": "2026-12-18T12:10:13.718451+00:00",
   "assets": {
-    "SOC-Automation-v1.4.1-FULL-INSTALL.zip": {
-      "sha256": "69c0f0741a9ad94cff62bbaa76bfbdc88f72e465108928b512cd8812e9786e1f",
-      "size_bytes": 792755
+    "SOC-Automation-v1.4.2-FULL-INSTALL.zip": {
+      "sha256": "2241c17b62d46a5255a087acd63fbac4d73042ea058c3bc186fc59b3d025f753",
+      "size_bytes": 796204
     },
-    "soc-automation-patch-v1.4.1.zip": {
-      "sha256": "14577a0d3581589a71b5148a359778735f5b9e6c8f6c7cc11adae7dd638c68bf",
-      "size_bytes": 66855
+    "soc-automation-patch-v1.4.2.zip": {
+      "sha256": "683b1520b6822424a284a98ea3a1c2f90e72e1b870f427fc948eb2c07de03f44",
+      "size_bytes": 36646
     },
-    "soc-automation-manager-tui-v1.4.1.zip": {
-      "sha256": "1fb9d786159282616332dcde4cc993d23b83994c912d6dc510a00e4a3bd34600",
-      "size_bytes": 44617
+    "soc-automation-manager-tui-v1.4.2.zip": {
+      "sha256": "ecc0c39c4d4ce03862ab14b1a45a0b829b725aec506e9cd8a5c8aa0447004dce",
+      "size_bytes": 44618
     }
   }
 }
